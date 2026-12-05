@@ -178,13 +178,13 @@ export async function saveSchema(jsonSchema, schemaPath = SCHEMA_FILE) {
 }
 
 /**
- * Fetches the HTML of the BC Gov ministries page with retry and backoff
+ * Fetches the HTML of the BC Gov ministries page with retry and exponential backoff
  * @param {string} [url=MINISTRIES_URL]
- * @param {number} [retries=3]
- * @param {number} [delayMs=1000]
+ * @param {number} [retries=5]
+ * @param {number} [delayMs=2000]
  * @returns {Promise<string>}
  */
-export async function getMinistriesHtml(url = MINISTRIES_URL, retries = 3, delayMs = 1000) {
+export async function getMinistriesHtml(url = MINISTRIES_URL, retries = 5, delayMs = 2000) {
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
       const response = await axios.get(url, {
@@ -199,8 +199,9 @@ export async function getMinistriesHtml(url = MINISTRIES_URL, retries = 3, delay
       if (attempt === retries) {
         throw error;
       }
-      console.warn(`Attempt ${attempt} to fetch ${url} failed: ${error.message}. Retrying in ${delayMs * attempt}ms...`);
-      await new Promise((resolve) => setTimeout(resolve, delayMs * attempt));
+      const waitMs = delayMs * 2 ** (attempt - 1);
+      console.warn(`Attempt ${attempt} to fetch ${url} failed: ${error.message}. Retrying in ${waitMs}ms...`);
+      await new Promise((resolve) => setTimeout(resolve, waitMs));
     }
   }
 }
