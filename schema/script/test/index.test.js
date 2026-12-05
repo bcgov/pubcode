@@ -218,3 +218,26 @@ test("getMinistriesHtml throws after exhausting all retries", async (t) => {
   );
   assert.equal(attempts, 3);
 });
+
+test("getMinistriesHtml defaults to 5 attempts with exponential backoff", async (t) => {
+  t.mock.method(console, "warn", () => {});
+  const delays = [];
+  t.mock.method(globalThis, "setTimeout", (fn, ms) => {
+    delays.push(ms);
+    fn();
+  });
+  let attempts = 0;
+  t.mock.method(axios, "get", async () => {
+    attempts++;
+    const err = new Error("socket hang up");
+    err.code = "ECONNRESET";
+    throw err;
+  });
+
+  await assert.rejects(
+    () => getMinistriesHtml("https://example.com/test"),
+    { message: "socket hang up", code: "ECONNRESET" }
+  );
+  assert.equal(attempts, 5);
+  assert.deepEqual(delays, [2000, 4000, 8000, 16000]);
+});
