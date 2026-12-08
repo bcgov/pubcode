@@ -25,14 +25,14 @@ jobs:
         package: [api, database, frontend]
     steps:
       - uses: actions/checkout@v7
-      - uses: bcgov/actions/builder@92b2d30258fc67af14cdaa1b6ffddbf6dce86118 # v0.17.0
+      - uses: bcgov/actions/builder@v0.17.0
         with:
           package: ${{ matrix.package }}
           tags: ${{ github.event.number || github.sha }}
           tag_fallback: latest
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: shrink/actions-docker-registry-tag@e6aaef25c595b6e0edd18bf4c7dbfea3abd43299 # v5
+      - uses: shrink/actions-docker-registry-tag@v5.0.0
         with:
           registry: ghcr.io
           repository: ${{ github.repository }}/${{ matrix.package }}
@@ -84,7 +84,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: "26.x"
 
@@ -124,7 +124,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 1
     steps:
-      - uses: bcgov/actions/workflow-results@92b2d30258fc67af14cdaa1b6ffddbf6dce86118 # v0.17.0
+      - uses: bcgov/actions/workflow-results@v0.17.0
         with:
           needs: ${{ toJson(needs) }}
           notify: false

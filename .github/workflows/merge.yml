@@ -26,10 +26,10 @@ jobs:
       pr: ${{ steps.pr.outputs.pr }}
     steps:
       # image-tracker reads the merge commit from the workspace
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       # PR number of the squash merge on main; its images were built and tested on that PR
       - id: pr
-        uses: bcgov/actions/image-tracker@92b2d30258fc67af14cdaa1b6ffddbf6dce86118 # v0.17.0
+        uses: bcgov/actions/image-tracker@v0.17.0
         with:
           packages: |
             api
@@ -50,11 +50,11 @@ jobs:
       contents: read
     steps:
       # Full history and tags at the merge commit, so the version matches github.sha
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
       - name: Conventional Changelog Update
-        uses: TriPSs/conventional-changelog-action@469f0e5e35831fbd1962706f29f65daf0a5723f2 # v6.5.0
+        uses: TriPSs/conventional-changelog-action@v6.5.0
         id: changelog
         with:
           github-token: ${{ github.token }}
@@ -115,7 +115,7 @@ jobs:
       matrix:
         package: [api, database, frontend]
     steps:
-      - uses: shrink/actions-docker-registry-tag@e6aaef25c595b6e0edd18bf4c7dbfea3abd43299 # v5
+      - uses: shrink/actions-docker-registry-tag@v5.0.0
         with:
           registry: ghcr.io
           repository: ${{ github.repository }}/${{ matrix.package }}
@@ -132,7 +132,7 @@ jobs:
       contents: write
     steps:
       - name: Create Release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+        uses: softprops/action-gh-release@v3.0.5
         with:
           token: ${{ github.token }}
           tag_name: ${{ needs.semantic-version.outputs.tag }}
