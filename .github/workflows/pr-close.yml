@@ -14,7 +14,7 @@ permissions: {}
 jobs:
   cleanup:
     name: Cleanup and Image Promotion
-    uses: bcgov/actions-openshift/.github/workflows/.pr-close.yml@28318bca9a41c2b87533eeac7079b9ed1d7e8e73 # v0.12.0
+    uses: bcgov/actions-openshift/.github/workflows/.pr-close.yml@4f90febac02688f457ab02f1b596aa069a118280 # v0.13.0
     permissions:
       packages: write
     secrets:
