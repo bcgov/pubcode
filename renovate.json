@@ -6,5 +6,18 @@
   ],
   "vulnerabilityAlerts": {
     "enabled": true
-  }
+  },
+  "packageRules": [
+    {
+      "description": "Canary group: 0-day wait for bcgov/actions and bcgov/actions-openshift updates",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "bcgov/actions",
+        "bcgov/actions-openshift"
+      ],
+      "minimumReleaseAge": null
+    }
+  ]
 }
