@@ -25,12 +25,11 @@ jobs:
         package: [api, database, frontend]
     steps:
       - uses: actions/checkout@v7
-      - uses: bcgov/actions/builder@5ace088d175f13029d58dc76a02eb49169c907f6 # v1.1.0
+      - uses: bcgov/actions/builder@68db312349ef446f5d833baa4dd89a39ed1e5e1b # v1.1.0
         with:
           package: ${{ matrix.package }}
           tags: ${{ github.event.number || github.sha }}
           tag_fallback: latest
-          strict: "true"
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: shrink/actions-docker-registry-tag@e6aaef25c595b6e0edd18bf4c7dbfea3abd43299 # v5
